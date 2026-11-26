@@ -7,5 +7,8 @@ export async function loadLibrary(base = '') {
   LIB.skies = await j('library/skies.json'); LIB.gestures = GESTURES;
   for (const c of man.characters) LIB.characters[c] = await j(`library/characters/${c}.json`);
   for (const s of man.scenes) LIB.scenes[s] = await j(`library/scenes/${s}.json`);
+  // painted background plates: scene.images = { name: 'library/backgrounds/x.jpg' } are decoded before the first frame
+  await Promise.all(Object.values(LIB.scenes).flatMap((sc) => Object.entries(sc.images || {})).map(([k, src]) => new Promise((res, rej) => {
+    const im = new Image(); im.onload = () => res(); im.onerror = () => rej(new Error('missing ' + src)); im.src = base + src; LIB.images[k] = im; })));
   return LIB;
 }

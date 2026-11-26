@@ -1,0 +1,8 @@
+{ "id": "kaki", "name": "Kaki (Raju's old mother)", "height": 326, "seed": 21,
+  "skin": "#c28a5c", "build": { "sw": 0.86, "ww": 0.92 },
+  "hair": { "style": "elder", "color": "#e6e4e0" },
+  "face": { "lash": true, "eyeScale": 1.0, "brow": "#c9c7c2" },
+  "top": { "type": "blouse", "color": "#8a5a3a", "sleeve": "short", "pallu": "#c9b8a0", "border": "#8a5a2a" },
+  "bottom": { "type": "saree", "color": "#c9b8a0", "border": "#8a5a2a" },
+  "shoes": { "color": "#c28a5c", "kind": "bare" },
+  "extras": { "bindi": "#b01a1a", "bangles": "#d9d9d9", "wrinkles": true } }

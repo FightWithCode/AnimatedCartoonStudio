@@ -1,0 +1,7 @@
+{ "id": "seth", "name": "Seth ji (city customer)", "height": 358, "seed": 31,
+  "skin": "#d09a6a", "build": { "sw": 1.12, "ww": 1.2 },
+  "hair": { "style": "short", "color": "#2a2420" },
+  "face": { "moustache": "#2a2420", "brow": "#2a2420", "nose": 1.05 },
+  "top": { "type": "kurta", "color": "#f3e7c9", "sleeve": "long", "vest": "#2f6f6a" },
+  "bottom": { "type": "pants", "color": "#d9c9a0" },
+  "shoes": { "color": "#3a2a20", "kind": "shoe" }, "extras": { "necklace": "#e8c24a" } }

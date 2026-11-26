@@ -32,7 +32,7 @@ export class Stage {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     const cv = S.cam(t), cam = { x: cv[0], y: cv[1], z: cv[2] };
     const sc = S.scene, grade = this._env(S, t);
-    if (!sc.interior) this._sky(ctx, grade, t);
+    if (!sc.interior && !sc.photo) this._sky(ctx, grade, t);
     else { ctx.fillStyle = sc.backdrop || '#222'; ctx.fillRect(0, 0, W, H); }
     const world = { posOf: (id, tt) => { const a = S.actors[id]; if (a) { const p = a.pos(tt); return { x: p.x, y: p.y, h: 250 * (a.spec.height || 366) / 366 * a.scale }; } const p = S.props[id]; if (p) { const q = p.mover.at(tt); return { x: q.x, y: q.y, h: 100 }; } return null; } };
     // layers behind
@@ -52,7 +52,7 @@ export class Stage {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (grade.color && grade.color !== '#ffffff') { ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = grade.color; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; }
     if (shot.glow) { const g = ctx.createRadialGradient(W / 2, H * 0.55, 100, W / 2, H * 0.55, 1100); g.addColorStop(0, `rgba(255,190,90,${shot.glow})`); g.addColorStop(1, 'rgba(255,190,90,0)'); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; }
-    const vg = ctx.createRadialGradient(W / 2, H / 2, 420, W / 2, H / 2, 1200); vg.addColorStop(0, 'rgba(20,10,30,0)'); vg.addColorStop(1, `rgba(20,10,30,${sc.interior ? 0.5 : 0.34})`); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    const vg = ctx.createRadialGradient(W / 2, H / 2, 420, W / 2, H / 2, 1200); vg.addColorStop(0, 'rgba(20,10,30,0)'); vg.addColorStop(1, `rgba(20,10,30,${sc.interior ? 0.5 : sc.photo ? 0.2 : 0.34})`); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
     this._cards(ctx, t, shot);
     // dips
     const d = this.dipAt(t); if (d > 0) { ctx.fillStyle = `rgba(10,6,16,${d})`; ctx.fillRect(0, 0, W, H); }

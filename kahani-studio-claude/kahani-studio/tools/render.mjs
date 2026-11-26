@@ -6,6 +6,8 @@ import { spawn, execFileSync } from 'child_process'; import fs from 'fs'; import
 import { startServer } from './server.mjs'; import { exportCaptions } from './export.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : (process.argv[i + 1]?.startsWith('--') || i + 1 >= process.argv.length ? true : process.argv[i + 1]); };
+if (process.argv.includes('--gpu')) process.env.GPU = '1';
+const PNG = process.argv.includes('--png'); // default: JPEG q0.97 frame transfer (4x faster than PNG, visually lossless before H.264); --png = lossless
 const ep = arg('ep', 'ep01'), out = path.resolve(arg('out', `out/${ep}.mp4`)), caps = !process.argv.includes('--no-caps');
 const fps = +arg('fps', 30), crf = +arg('crf', 16), workers = +arg('workers', Math.max(1, Math.min(4, os.cpus().length)));
 fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -29,10 +31,12 @@ async function work(k) {
   const a = from + k * per, z = Math.min(to, a + per); if (a >= z) return;
   const seg = path.join(tmp, `seg${String(k).padStart(3, '0')}.mp4`); segs[k] = seg;
   const { b, p, errs } = await open();
-  const ff = spawn(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-vcodec', 'png', '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-r', String(fps), '-g', String(fps * 2), seg], { stdio: ['pipe', 'inherit', 'inherit'] });
+  // --vaapi (experimental): H.264 encode on the iGPU instead of libx264; --gpu only moves the Chrome canvas drawing to the GPU
+  const G = process.argv.includes('--vaapi'), enc = G ? ['-vaapi_device', process.env.VAAPI_DEVICE || '/dev/dri/renderD128'] : [], vf = G ? ['-vf', 'format=nv12,hwupload', '-c:v', 'h264_vaapi', '-qp', String(crf + 2)] : ['-c:v', 'libx264', '-preset', 'medium', '-crf', String(crf), '-pix_fmt', 'yuv420p'];
+  const ff = spawn(FFMPEG, ['-y', '-loglevel', 'error', ...enc, '-f', 'image2pipe', '-framerate', String(fps), '-vcodec', PNG ? 'png' : 'mjpeg', '-i', '-', '-an', ...vf, '-r', String(fps), '-g', String(fps * 2), seg], { stdio: ['pipe', 'inherit', 'inherit'] });
   const closed = new Promise((r) => ff.on('close', r));
   for (let f = a; f < z; f++) {
-    const b64 = await p.evaluate((t) => { window.__studio.seek(t); return document.getElementById('c').toDataURL('image/png').slice(22); }, f / fps);
+    const b64 = await p.evaluate((t, png) => { window.__studio.seek(t); const u = document.getElementById('c').toDataURL(png ? 'image/png' : 'image/jpeg', 0.97); return u.slice(u.indexOf(',') + 1); }, f / fps, PNG);
     if (!ff.stdin.write(Buffer.from(b64, 'base64'))) await new Promise((r) => ff.stdin.once('drain', r));
     if (++done % 60 === 0) console.log(`  ${done}/${n} frames  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   }
