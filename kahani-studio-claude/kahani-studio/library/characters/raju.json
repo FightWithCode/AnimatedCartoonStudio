@@ -1,8 +1,0 @@
-{ "id": "raju", "name": "Raju (young stall owner)", "height": 362, "seed": 11,
-  "skin": "#c68a5a", "build": { "sw": 1.0, "ww": 0.98 },
-  "hair": { "style": "short", "color": "#1b130e" },
-  "headwear": { "type": "turban", "color": "#d9822b", "tail": true },
-  "face": { "moustache": "#1b130e", "brow": "#1b130e", "eyeScale": 1.0 },
-  "top": { "type": "shirt", "color": "#e9d27a", "sleeve": "short", "pocket": true },
-  "bottom": { "type": "dhoti", "color": "#f1ece0", "border": "#8a5a2a" },
-  "shoes": { "color": "#6a4428", "kind": "sandal" }, "extras": {} }

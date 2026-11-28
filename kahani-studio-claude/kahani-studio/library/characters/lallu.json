@@ -1,7 +1,0 @@
-{ "id": "lallu", "name": "Lallu (Sarpanch's servant)", "height": 350, "seed": 51,
-  "skin": "#b9835a", "build": { "sw": 0.92, "ww": 0.9 },
-  "hair": { "style": "curly", "color": "#1b130e" },
-  "face": { "brow": "#1b130e", "eyeScale": 1.05 },
-  "top": { "type": "shirt", "color": "#4f7fb0", "sleeve": "short" },
-  "bottom": { "type": "pants", "color": "#6b5a48" },
-  "shoes": { "color": "#4b3a2c", "kind": "sandal" }, "extras": {} }

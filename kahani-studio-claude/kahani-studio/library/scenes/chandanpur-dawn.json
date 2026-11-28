@@ -1,3 +1,0 @@
-{ "id": "chandanpur-dawn", "photo": true, "width": 1936, "ground": 800, "sky": "day",
-  "images": { "chandanpur-dawn": "library/backgrounds/village-dawn.jpg" },
-  "layers": [ { "parallax": 1, "items": [ { "prop": "photo", "src": "chandanpur-dawn", "x": 0, "y": 0, "w": 1936, "h": 1080 } ] } ] }

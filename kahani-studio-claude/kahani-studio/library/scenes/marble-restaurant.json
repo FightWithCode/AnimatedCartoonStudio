@@ -1,3 +1,0 @@
-{ "id": "marble-restaurant", "photo": true, "width": 1936, "ground": 800, "sky": "day",
-  "images": { "marble-restaurant": "library/backgrounds/dhaba-restaurant.jpg" },
-  "layers": [ { "parallax": 1, "items": [ { "prop": "photo", "src": "marble-restaurant", "x": 0, "y": 0, "w": 1936, "h": 1080 } ] } ] }

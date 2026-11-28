@@ -1,8 +1,0 @@
-{ "id": "sarpanch", "name": "Sarpanch (rich restaurant owner)", "height": 366, "seed": 41,
-  "skin": "#c88f62", "build": { "sw": 1.1, "ww": 1.22 },
-  "hair": { "style": "short", "color": "#3a3330" },
-  "headwear": { "type": "turban", "color": "#a82f3a", "tail": true },
-  "face": { "moustache": "#2a2420", "brow": "#2a2420", "browThick": 6, "nose": 1.08 },
-  "top": { "type": "kurta", "color": "#f6f1e4", "sleeve": "long", "vest": "#7a2430", "border": "#e8c24a" },
-  "bottom": { "type": "dhoti", "color": "#f6f1e4", "border": "#e8c24a" },
-  "shoes": { "color": "#4a2f20", "kind": "shoe" }, "extras": { "necklace": "#e8c24a", "earring": "#e8c24a" } }
